@@ -2,9 +2,9 @@ import { motion, useScroll, useTransform } from "framer-motion";
 import { useEffect, useState } from "react";
 
 const STATS = [
-  { value: "10+",  label: "Projects Built"             },
+  { value: "50+",  label: "Projects Built"             },
   { value: "3+",   label: "Leadership Roles"           },
-  { value: "2+",   label: "Hackathon Achievements"     },
+  { value: "5+",   label: "Hackathon Achievements"     },
   { value: "100+", label: "DSA Problems Solved"        },
 ];
 

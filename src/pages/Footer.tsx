@@ -91,7 +91,8 @@ const Footer = () => {
   const links = [
     { href: "https://github.com/Sahil689172", label: "GitHub" },
     { href: "https://www.linkedin.com/in/sahil-poply/", label: "LinkedIn" },
-    { href: "/resume.pdf", label: "Resume", external: false },
+    { href: "mailto:sahilpoply28@gmail.com", label: "Email", external: false },
+    { href: "https://drive.google.com/file/d/1_3gW0BGthMd1jBPXRVaP6T_QUuHqXKbt/view?usp=sharing", label: "Resume" },
   ];
 
   return (

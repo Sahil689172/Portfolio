@@ -292,7 +292,7 @@ const HeroContent = () => {
           className="hero-ctas flex flex-row flex-wrap items-center gap-3 max-lg:w-full lg:mt-8 lg:mb-2"
         >
           <a
-            href="/resume.pdf"
+            href="https://drive.google.com/file/d/1_3gW0BGthMd1jBPXRVaP6T_QUuHqXKbt/view?usp=sharing"
             target="_blank"
             rel="noopener noreferrer"
             className="group relative overflow-hidden border border-white px-3 py-3 md:px-6 md:py-3 max-lg:min-h-14 max-lg:flex-1 flex items-center justify-center gap-2 md:gap-3 transition-colors duration-500 focus-visible:outline focus-visible:outline-2 focus-visible:outline-white focus-visible:outline-offset-2 shrink-0"
@@ -317,7 +317,7 @@ const HeroContent = () => {
           >
             <span className="absolute inset-0 bg-white translate-x-[-101%] group-hover:translate-x-0 [@media(hover:none)]:!translate-x-0 transition-transform duration-500 ease-in-out" />
             <span className="relative font-sans font-black text-[12px] md:text-[10px] tracking-[0.12em] lg:tracking-[0.25em] uppercase text-white group-hover:text-black [@media(hover:none)]:!text-black transition-colors duration-300 z-10 whitespace-nowrap">
-              Contact Me
+              Let's Connect
             </span>
             <svg
               className="relative w-3 h-3 text-white group-hover:text-black [@media(hover:none)]:!text-black transition-colors duration-300 z-10"

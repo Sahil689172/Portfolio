@@ -1,186 +1,108 @@
 import { motion } from "framer-motion";
-import { useState } from "react";
+import NightSceneBacklit from "@/components/NightSceneBacklit";
+
+const containerVariants = {
+  hidden: { opacity: 0 },
+  visible: {
+    opacity: 1,
+    transition: { staggerChildren: 0.2, delayChildren: 0.3 },
+  },
+};
+
+const itemVariants = {
+  hidden: { opacity: 0, y: 20 },
+  visible: {
+    opacity: 1,
+    y: 0,
+    transition: { duration: 0.8, ease: [0.22, 1, 0.36, 1] as [number, number, number, number] },
+  },
+};
 
 const Contact = () => {
-  const [formData, setFormData] = useState({
-    firstName: "",
-    lastName: "",
-    email: "",
-    subject: "",
-    message: "",
-  });
-
-  const [status, setStatus] = useState<"idle" | "sending" | "success" | "error">("idle");
-
-  const handleChange = (
-    e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>
-  ) => {
-    setFormData((prev) => ({ ...prev, [e.target.name]: e.target.value }));
-  };
-
-  const handleSubmit = async (e: React.FormEvent) => {
-    e.preventDefault();
-    setStatus("sending");
-
-    try {
-      const response = await fetch("https://api.web3forms.com/submit", {
-        method: "POST",
-        headers: {
-          "Content-Type": "application/json",
-          Accept: "application/json",
-        },
-        body: JSON.stringify({
-          access_key: "YOUR_WEB3FORMS_ACCESS_KEY_HERE",
-          name: `${formData.firstName} ${formData.lastName}`,
-          email: formData.email,
-          subject: formData.subject,
-          message: formData.message,
-          from_name: "Portfolio Contact Form",
-        }),
-      });
-
-      const result = await response.json();
-
-      if (result.success) {
-        setStatus("success");
-        setFormData({ firstName: "", lastName: "", email: "", subject: "", message: "" });
-        setTimeout(() => {
-          setStatus("idle");
-        }, 5000);
-      } else {
-        console.error("Form submission failed:", result);
-        setStatus("error");
-      }
-    } catch (error) {
-      console.error("Error submitting form:", error);
-      setStatus("error");
-    }
-  };
-
-  const containerVariants = {
-    hidden: { opacity: 0 },
-    visible: {
-      opacity: 1,
-      transition: { staggerChildren: 0.2, delayChildren: 0.3 },
-    },
-  };
-
-  const itemVariants = {
-    hidden: { opacity: 0, y: 20 },
-    visible: {
-      opacity: 1,
-      y: 0,
-      transition: { duration: 0.8, ease: [0.22, 1, 0.36, 1] as [number, number, number, number] },
-    },
-  };
-
   return (
-    <section className="h-screen w-full bg-white text-black font-sans px-4 md:px-8 lg:px-12 overflow-hidden flex items-center justify-center relative max-lg:h-auto max-lg:min-h-0 max-lg:items-start max-lg:overflow-visible max-lg:py-16">
+    <section className="h-screen w-full bg-white text-black font-sans overflow-hidden flex items-center justify-center relative max-lg:h-auto max-lg:min-h-0 max-lg:items-start max-lg:overflow-visible max-lg:py-16">
       <motion.div
-        className="grid grid-cols-1 lg:grid-cols-12 gap-y-8 lg:gap-x-16 max-w-[1400px] w-full mx-auto"
+        className="grid grid-cols-1 lg:grid-cols-2 w-full h-full max-lg:max-w-2xl max-lg:mx-auto max-lg:px-6"
         variants={containerVariants}
         initial="hidden"
         whileInView="visible"
         viewport={{ once: true }}
       >
-        {/* Left Column */}
-        <div className="lg:col-span-7 flex flex-col justify-between h-full py-2 max-lg:py-0">
-          <motion.div variants={itemVariants} className="mb-8 lg:mb-0">
-            <h2 className="text-5xl md:text-7xl lg:text-8xl font-black uppercase leading-[0.9] tracking-tight text-left">
-              Contact <br />
-              Me <span className="inline-block ml-2">→</span>
+        {/* Left Column — heading + social links */}
+        <div className="flex flex-col justify-center px-8 md:px-12 lg:px-14 py-8 lg:py-12">
+          <motion.div variants={itemVariants} className="mb-8">
+            <h2 className="text-5xl md:text-6xl lg:text-7xl font-black uppercase leading-[0.9] tracking-tight text-left">
+              Let's <br />
+              Connect
             </h2>
           </motion.div>
 
-          <motion.div variants={itemVariants} className="mt-8 lg:mt-0 hidden lg:block">
-            <h2 className="text-xs font-bold uppercase tracking-widest mb-4 text-black/60">
-              Contact Form
-            </h2>
-            <p className="text-base md:text-lg font-normal leading-relaxed text-black/80 max-w-md text-left">
-              Send me a message and I'll get back to you as soon as possible. Let's build something great together.
+          <motion.div variants={itemVariants} className="flex flex-col gap-5">
+            <p className="text-sm md:text-base font-normal leading-relaxed text-black/70 max-w-sm">
+              I'm open to internships, collaborations and interesting projects. Reach out through any of these.
             </p>
+
+            <div className="flex flex-col gap-3 mt-1">
+              <a
+                href="mailto:sahilpoply28@gmail.com"
+                className="group flex items-center gap-3 text-black/60 hover:text-black transition-colors duration-300"
+              >
+                <span className="font-sans text-[10px] font-bold tracking-[0.25em] uppercase text-black/30 w-20 flex-shrink-0">
+                  Email
+                </span>
+                <span className="font-sans text-sm font-medium tracking-wide group-hover:underline underline-offset-4">
+                  sahilpoply28@gmail.com
+                </span>
+              </a>
+
+              <a
+                href="https://github.com/Sahil689172"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="group flex items-center gap-3 text-black/60 hover:text-black transition-colors duration-300"
+              >
+                <span className="font-sans text-[10px] font-bold tracking-[0.25em] uppercase text-black/30 w-20 flex-shrink-0">
+                  GitHub
+                </span>
+                <span className="font-sans text-sm font-medium tracking-wide group-hover:underline underline-offset-4">
+                  github.com/Sahil689172
+                </span>
+              </a>
+
+              <a
+                href="https://www.linkedin.com/in/sahil-poply/"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="group flex items-center gap-3 text-black/60 hover:text-black transition-colors duration-300"
+              >
+                <span className="font-sans text-[10px] font-bold tracking-[0.25em] uppercase text-black/30 w-20 flex-shrink-0">
+                  LinkedIn
+                </span>
+                <span className="font-sans text-sm font-medium tracking-wide group-hover:underline underline-offset-4">
+                  linkedin.com/in/sahil-poply
+                </span>
+              </a>
+            </div>
           </motion.div>
         </div>
 
-        {/* Right Column: Form */}
-        <motion.div className="lg:col-span-5 flex flex-col justify-center" variants={itemVariants}>
-          <form className="flex flex-col gap-5" onSubmit={handleSubmit}>
-
-            {/* Name */}
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-              <div className="flex flex-col gap-1">
-                <label htmlFor="firstName" className="text-xs font-bold uppercase tracking-wider">First Name*</label>
-                <input
-                  type="text" id="firstName" name="firstName" autoComplete="given-name"
-                  value={formData.firstName} onChange={handleChange}
-                  className="w-full bg-transparent border-b border-black/30 py-1 text-lg font-medium focus:border-black focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-black transition-colors"
-                  required
-                />
-              </div>
-              <div className="flex flex-col gap-1">
-                <label htmlFor="lastName" className="text-xs font-bold uppercase tracking-wider">Last Name*</label>
-                <input
-                  type="text" id="lastName" name="lastName" autoComplete="family-name"
-                  value={formData.lastName} onChange={handleChange}
-                  className="w-full bg-transparent border-b border-black/30 py-1 text-lg font-medium focus:border-black focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-black transition-colors"
-                  required
-                />
-              </div>
-            </div>
-
-            {/* Email & Subject */}
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-              <div className="flex flex-col gap-1">
-                <label htmlFor="email" className="text-xs font-bold uppercase tracking-wider">Email*</label>
-                <input
-                  type="email" id="email" name="email" autoComplete="email"
-                  value={formData.email} onChange={handleChange}
-                  className="w-full bg-transparent border-b border-black/30 py-1 text-lg font-medium focus:border-black focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-black transition-colors"
-                  required
-                />
-              </div>
-              <div className="flex flex-col gap-1">
-                <label htmlFor="subject" className="text-xs font-bold uppercase tracking-wider">Subject*</label>
-                <input
-                  type="text" id="subject" name="subject"
-                  value={formData.subject} onChange={handleChange}
-                  className="w-full bg-transparent border-b border-black/30 py-1 text-lg font-medium focus:border-black focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-black transition-colors"
-                  required
-                />
-              </div>
-            </div>
-
-            {/* Message */}
-            <div className="flex flex-col gap-1">
-              <label htmlFor="message" className="text-xs font-bold uppercase tracking-wider">Message*</label>
-              <textarea
-                id="message" name="message" rows={3}
-                value={formData.message} onChange={handleChange}
-                className="w-full bg-transparent border-b border-black/30 py-1 text-lg font-medium focus:border-black focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-black transition-colors resize-none"
-                required
-              />
-            </div>
-
-            {/* Submit */}
-            <div className="mt-4 flex flex-col gap-2">
-              <button
-                type="submit"
-                disabled={status === "sending"}
-                className="group flex items-center gap-3 text-lg font-bold uppercase tracking-wider hover:text-black/70 max-lg:active:text-black/70 max-lg:min-h-11 transition-colors disabled:opacity-50"
-              >
-                {status === "sending" ? "Sending…" : "Send Message"}
-                <span className="group-hover:translate-x-2 max-lg:group-active:translate-x-2 transition-transform duration-300">→</span>
-              </button>
-
-              {status === "success" && (
-                <p className="text-sm text-green-600 font-medium">✓ Message sent! I'll get back to you soon.</p>
-              )}
-              {status === "error" && (
-                <p className="text-sm text-red-500 font-medium">✗ Something went wrong. Please try again.</p>
-              )}
-            </div>
-
-          </form>
+        {/* Right Column — Moonlit Petals animation */}
+        <motion.div
+          variants={itemVariants}
+          className="relative hidden lg:block h-full"
+          style={{ background: "#000000" }}
+        >
+          <NightSceneBacklit
+            background="#000000"
+            blossomColor="#A0CDFF"
+            speed={100}
+            petals={140}
+            wind={30}
+            scale={100}
+            glow={50}
+            direction="left"
+            style={{ width: "100%", height: "100%" }}
+          />
         </motion.div>
       </motion.div>
     </section>
