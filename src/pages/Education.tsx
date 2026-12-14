@@ -20,6 +20,7 @@ const EDU_ITEMS = [
       "National Hackathon Finalist — IIT Bhubaneswar",
       "Third Place — HackWarts",
       "OpenHack 2025 Organiser",
+      "Finalist — Electronica India Tech Challenge 2026, BEIC Bangalore Summit",
     ],
     side: "left" as const,
   },
