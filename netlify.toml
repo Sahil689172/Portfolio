@@ -1,0 +1,113 @@
+# ─────────────────────────────────────────────────────────────────────────────
+# Netlify configuration for Sahil Poply Portfolio
+# Vite SPA — build output: dist/
+# ─────────────────────────────────────────────────────────────────────────────
+
+[build]
+  command = "npm run build"
+  publish = "dist"
+
+[build.environment]
+  NODE_VERSION = "20"
+
+# ── SPA fallback ──────────────────────────────────────────────────────────────
+# React Router uses client-side routing. Without this rule, refreshing any
+# path other than "/" returns a 404 from Netlify's CDN.
+[[redirects]]
+  from   = "/*"
+  to     = "/index.html"
+  status = 200
+
+# ── HTTP headers ──────────────────────────────────────────────────────────────
+
+# HTML — short cache so new deployments are always picked up
+[[headers]]
+  for = "/"
+  [headers.values]
+    Cache-Control = "public, max-age=0, must-revalidate"
+
+[[headers]]
+  for = "/index.html"
+  [headers.values]
+    Cache-Control = "public, max-age=0, must-revalidate"
+
+# Hashed static assets — long-lived immutable cache (Vite adds content hashes)
+[[headers]]
+  for = "/assets/*"
+  [headers.values]
+    Cache-Control = "public, max-age=31536000, immutable"
+
+# Public images — moderate cache (1 week); no hash in filename
+[[headers]]
+  for = "/*.png"
+  [headers.values]
+    Cache-Control = "public, max-age=604800, stale-while-revalidate=86400"
+
+[[headers]]
+  for = "/*.svg"
+  [headers.values]
+    Cache-Control = "public, max-age=604800, stale-while-revalidate=86400"
+
+[[headers]]
+  for = "/resume.pdf"
+  [headers.values]
+    Cache-Control = "public, max-age=604800, stale-while-revalidate=86400"
+
+# ── Security headers (applied to all responses) ───────────────────────────────
+[[headers]]
+  for = "/*"
+  [headers.values]
+
+    # Prevent MIME-type sniffing
+    X-Content-Type-Options = "nosniff"
+
+    # Referrer — full origin for same-origin, only origin for cross-origin
+    Referrer-Policy = "strict-origin-when-cross-origin"
+
+    # Permissions — disable features the site does not use
+    Permissions-Policy = "camera=(), microphone=(), geolocation=(), payment=(), usb=(), bluetooth=()"
+
+    # Clickjacking protection — allow same origin only (needed for resume PDF)
+    X-Frame-Options = "SAMEORIGIN"
+
+    # Content-Security-Policy
+    # Rationale for each directive:
+    #
+    # default-src 'self'
+    #   Baseline — only same-origin content unless overridden below.
+    #
+    # script-src 'self'
+    #   Vite emits <script type="module"> tags — module scripts are NOT subject
+    #   to 'unsafe-inline'. No external script CDNs are used.
+    #
+    # style-src 'self' 'unsafe-inline' https://fonts.googleapis.com
+    #   'unsafe-inline' is required: Framer Motion, GSAP and inline Tailwind
+    #   utilities all write style attributes / inject <style> blocks at runtime.
+    #   Google Fonts stylesheet is loaded from fonts.googleapis.com.
+    #
+    # font-src 'self' https://fonts.gstatic.com
+    #   Google Fonts woff2 files are served from fonts.gstatic.com.
+    #
+    # img-src 'self' data: blob:
+    #   'self'  — project screenshots and favicon from /public.
+    #   data:   — inline data URIs (canvas toDataURL used by GlyphMorph atlas).
+    #   blob:   — object URLs that canvas or WebGL may produce.
+    #
+    # connect-src 'self'
+    #   No external fetch/XHR. Contact is mailto:, social links open new tabs.
+    #
+    # worker-src 'none'
+    #   No web workers used.
+    #
+    # frame-src 'none'
+    #   No iframes embedded.
+    #
+    # object-src 'none'
+    #   Blocks Flash and other plugins.
+    #
+    # base-uri 'self'
+    #   Prevents injection of a <base> tag that would rewrite all relative URLs.
+    #
+    # form-action 'self'
+    #   Contact uses mailto: links, not form submissions. Keeps baseline tight.
+    Content-Security-Policy = "default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: blob:; connect-src 'self'; worker-src 'none'; frame-src 'none'; object-src 'none'; base-uri 'self'; form-action 'self'"

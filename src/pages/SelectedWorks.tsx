@@ -60,7 +60,8 @@ const projects = [
     description:
       "A financial research assistant combining Retrieval-Augmented Generation with LLM-based responses. Integrates vector database retrieval, real-time market data and question answering over financial documents.",
     links: { live: null, code: "https://github.com/Sahil689172/Financial-RAG-Bot" },
-    image: "/portfolio.png",
+    // TODO: replace with a dedicated Financial-RAG-Bot screenshot once available
+    image: "/tradelab.png",
     width: 1870,
     height: 862,
     cta: "GitHub",

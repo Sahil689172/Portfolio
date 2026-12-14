@@ -496,8 +496,25 @@ export default function NightSceneBacklit(props: NightSceneBacklitProps) {
     }
 
     raf = requestAnimationFrame(frame)
+
+    // Pause the RAF loop when the tab is hidden to save GPU/CPU resources.
+    // Resume when the tab becomes visible again, resetting the delta timer
+    // so the first frame after waking does not compute a huge elapsed time.
+    const onVisibility = () => {
+      if (document.hidden) {
+        cancelAnimationFrame(raf)
+        raf = 0
+      } else {
+        // Reset last-frame timestamp so dt is 0 on the first frame back
+        last = -1
+        raf = requestAnimationFrame(frame)
+      }
+    }
+    document.addEventListener("visibilitychange", onVisibility)
+
     return () => {
       cancelAnimationFrame(raf); ro.disconnect()
+      document.removeEventListener("visibilitychange", onVisibility)
       root.removeEventListener("pointermove", onMove); root.removeEventListener("pointerenter", onMove)
       root.removeEventListener("pointerleave", onLeave); root.removeEventListener("pointerdown", onDown)
       window.removeEventListener("pointerup", onUp); window.removeEventListener("pointercancel", onUp)

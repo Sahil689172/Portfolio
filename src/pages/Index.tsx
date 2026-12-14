@@ -8,7 +8,6 @@ import GlyphMorph from "@/components/GlyphMorph";
 
 import About from "./About";
 import Experience from "./Experience";
-import SplashCursor from "@/components/SplashCursor";
 import SelectedWorks from "./SelectedWorks";
 import VectorBridge from "./VectorBridge";
 import Footer from "./Footer";
